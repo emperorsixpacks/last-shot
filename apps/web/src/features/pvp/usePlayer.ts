@@ -4,7 +4,7 @@ import "./polyfill";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Keypair, PublicKey, SystemProgram, Transaction, type TransactionInstruction } from "@solana/web3.js";
 import { useAppKit, useAppKitAccount, useAppKitProvider, useDisconnect, useWalletInfo } from "@reown/appkit/react";
-import { DEVNET_USDC, createSessionIx, findAta, sendFast, sendRawAndConfirm } from "@last-shot/chain-client";
+import { DEVNET_USDC, createSessionIx, findAta, sendRawAndConfirm } from "@last-shot/chain-client";
 import { getBurner, getChain, resetBurner } from "./chain";
 
 const SESSION_SECONDS = 3 * 3600; // program maximum is 6h
@@ -56,7 +56,8 @@ export function usePlayer() {
     }
   }, [appKitDisconnect]);
 
-  const player: PublicKey | null = walletKey ?? kp?.publicKey ?? null;
+  // The browser key never plays as itself: it only acts for a connected wallet, as its session key.
+  const player: PublicKey | null = walletKey;
   const usesWallet = !!walletKey;
   const walletName = walletInfo?.name ?? "Wallet";
 
@@ -108,10 +109,7 @@ export function usePlayer() {
     async (ixs: TransactionInstruction[], opts: { pollMs?: number } = {}) => {
       const { base } = getChain();
       const provider = providerRef.current;
-      if (!usesWallet || !player) {
-        if (!kp) throw new Error("The match key is not ready yet.");
-        return sendFast(base, ixs, [kp], opts);
-      }
+      if (!usesWallet || !player) throw new Error("Connect a wallet first.");
       if (!provider) throw new Error("The wallet is not ready. Reconnect it and try again.");
       const tx = new Transaction().add(...ixs);
       tx.feePayer = player;

@@ -541,7 +541,7 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
                   {badMint && <p className="note note--err" role="alert">This match uses a token other than devnet USDC, so it is not supported here.</p>}
                   <WalletCard w={w} need={w.usesWallet ? JOIN_NEEDS_WALLET : JOIN_NEEDS} needUsdc={staked ? acct!.stake : 0n} />
                   <div className="actions">
-                    <Button variant="primary" onClick={join} disabled={(w.lamports ?? 0) < (w.usesWallet ? JOIN_NEEDS_WALLET : JOIN_NEEDS) || badMint || (staked && (w.usdc ?? 0n) < acct!.stake)}>
+                    <Button variant="primary" onClick={join} disabled={!w.usesWallet || (w.lamports ?? 0) < (w.usesWallet ? JOIN_NEEDS_WALLET : JOIN_NEEDS) || badMint || (staked && (w.usdc ?? 0n) < acct!.stake)}>
                       {staked ? `Join and stake ${usdcOf(acct!.stake)}` : "Join match"}
                     </Button>
                     <LinkButton href="/play" variant="ghost">Back</LinkButton>

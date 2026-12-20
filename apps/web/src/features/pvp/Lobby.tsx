@@ -83,7 +83,7 @@ export function Lobby() {
           ))}
         </div>
         <div className="actions">
-          <Button variant="primary" onClick={create} disabled={busy || !w.kp || (w.lamports ?? 0) < need || (stake > 0n && (w.usdc ?? 0n) < stake)}>
+          <Button variant="primary" onClick={create} disabled={busy || !w.kp || !w.usesWallet || (w.lamports ?? 0) < need || (stake > 0n && (w.usdc ?? 0n) < stake)}>
             {busy ? "Creating…" : "Create match"}
           </Button>
           <LinkButton href="/practice" variant="ghost">Practice instead</LinkButton>
@@ -101,7 +101,7 @@ export function Lobby() {
         </div>
         {err && <p className="note note--err" role="alert">{err}</p>}
         <p className="note">
-          Devnet prototype. Without a connected wallet you play with a throwaway key stored in this browser. Stakes use devnet test USDC, which has no value and cannot be cashed out.
+          Devnet prototype. Stakes use devnet test USDC, which has no value and cannot be cashed out.
         </p>
       </div>
     </div>
