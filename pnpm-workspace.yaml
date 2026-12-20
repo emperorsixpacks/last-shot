@@ -6,3 +6,5 @@ allowBuilds:
   utf-8-validate: false
   phaser: false
   skills: false
+  "@reown/appkit": false
+  bigint-buffer: false
