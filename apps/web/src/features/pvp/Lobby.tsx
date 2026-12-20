@@ -4,16 +4,18 @@ import "./polyfill";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PublicKey } from "@solana/web3.js";
-import { DEVNET_USDC, createMatchIx, createStakedMatchIx, findAta, findMatchPda, formatUsdc, sendFast } from "@last-shot/chain-client";
+import { DEVNET_USDC, createMatchIx, createStakedMatchIx, findAta, findMatchPda, formatUsdc } from "@last-shot/chain-client";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { getChain } from "./chain";
-import { useBurner } from "./useBurner";
+import { usePlayer } from "./usePlayer";
 import { WalletCard } from "./WalletCard";
 
-const CREATE_NEEDS = 30_000_000; // match rent + delegation rent + fees
+const CREATE_NEEDS = 30_000_000; // burner: match rent + delegation rent + fees
+const CREATE_NEEDS_WALLET = 25_000_000; // match + session rent, 0.01 SOL for the match key, fees
 
 export function Lobby() {
-  const w = useBurner();
+  const w = usePlayer();
+  const need = w.usesWallet ? CREATE_NEEDS_WALLET : CREATE_NEEDS;
   const router = useRouter();
   const [shots, setShots] = useState<5 | 10>(5);
   const [stakeUsdc, setStakeUsdc] = useState(0);
@@ -23,17 +25,18 @@ export function Lobby() {
   const [link, setLink] = useState("");
 
   const create = async () => {
-    if (!w.kp) return;
+    if (!w.kp || !w.player) return;
     setBusy(true);
     setErr("");
     try {
-      const { cfg, base } = getChain();
+      const { cfg } = getChain();
       const nonce = BigInt(Date.now());
-      const [game] = findMatchPda(w.kp.publicKey, nonce, cfg.programId);
+      const [game] = findMatchPda(w.player, nonce, cfg.programId);
       const ix = stake > 0n
-        ? createStakedMatchIx(cfg.programId, w.kp.publicKey, game, nonce, shots, stake, DEVNET_USDC, findAta(w.kp.publicKey, DEVNET_USDC))
-        : createMatchIx(cfg.programId, w.kp.publicKey, game, nonce, shots);
-      await sendFast(base, [ix], [w.kp], { pollMs: 400 });
+        ? createStakedMatchIx(cfg.programId, w.player, game, nonce, shots, stake, DEVNET_USDC, findAta(w.player, DEVNET_USDC))
+        : createMatchIx(cfg.programId, w.player, game, nonce, shots);
+      // with a wallet, the same approval also authorises the match key and tops up its fees
+      await w.signSend([ix, ...w.sessionIxs(game)], { pollMs: 400 });
       router.push(`/play/${game.toBase58()}`);
     } catch (e) {
       setErr((e as Error).message);
@@ -59,7 +62,7 @@ export function Lobby() {
           Create a match and send the link to a friend, or paste a link you were given. Both players commit their choice
           before either is revealed, and the keeper&apos;s save and the striker&apos;s miss are decided by on-chain randomness.
         </p>
-        <WalletCard w={w} need={CREATE_NEEDS} needUsdc={stake} />
+        <WalletCard w={w} need={need} needUsdc={stake} />
 
         <div className="formats" role="group" aria-label="Match length">
           {([5, 10] as const).map((n) => (
@@ -80,7 +83,7 @@ export function Lobby() {
           ))}
         </div>
         <div className="actions">
-          <Button variant="primary" onClick={create} disabled={busy || !w.kp || (w.lamports ?? 0) < CREATE_NEEDS || (stake > 0n && (w.usdc ?? 0n) < stake)}>
+          <Button variant="primary" onClick={create} disabled={busy || !w.kp || (w.lamports ?? 0) < need || (stake > 0n && (w.usdc ?? 0n) < stake)}>
             {busy ? "Creating…" : "Create match"}
           </Button>
           <LinkButton href="/practice" variant="ghost">Practice instead</LinkButton>
@@ -98,7 +101,7 @@ export function Lobby() {
         </div>
         {err && <p className="note note--err" role="alert">{err}</p>}
         <p className="note">
-          Devnet prototype. The wallet is a throwaway key stored in this browser. Stakes use devnet test USDC, which has no value and cannot be cashed out.
+          Devnet prototype. Without a connected wallet you play with a throwaway key stored in this browser. Stakes use devnet test USDC, which has no value and cannot be cashed out.
         </p>
       </div>
     </div>

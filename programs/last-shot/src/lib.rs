@@ -163,13 +163,14 @@ pub mod last_shot {
         Ok(())
     }
 
-    /// Player (wallet-signed, base layer, before delegation) authorises a throwaway key for this match.
+    /// Player (wallet-signed, base layer, before delegation, once the match exists) authorises a throwaway key for this match.
     pub fn create_session(ctx: Context<CreateSession>, session_signer: Pubkey, expires_at: i64) -> Result<()> {
         let now = Clock::get()?.unix_timestamp;
         check_session_expiry(now, expires_at)?;
         let game = &ctx.accounts.game;
         game.player_index(&ctx.accounts.player.key()).ok_or(LastShotError::NotAPlayer)?;
-        require!(game.phase == PHASE_JOINED, LastShotError::WrongPhase);
+        // The creator authorises their key while the match is still open, so no second signature is needed after the opponent joins.
+        require!(game.phase == PHASE_WAITING || game.phase == PHASE_JOINED, LastShotError::WrongPhase);
         *ctx.accounts.session = SessionToken {
             game: game.key(),
             player: ctx.accounts.player.key(),

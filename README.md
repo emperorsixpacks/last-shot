@@ -64,3 +64,7 @@ docs/                   Design, backlog, integration contract
 
 - Vercel: https://last-shot-eight.vercel.app
 - Render: https://last-shot-k9mq.onrender.com
+
+## Connecting your own wallet
+
+The two-player lobby lists any Wallet Standard wallet (Phantom, Solflare, Backpack). A connected wallet is the player: it signs creating or joining a match (including the test-USDC stake) and nothing else. The same approval authorises the browser's match key as a session key, so kicks play with no popups, and the join also hands the match to the rollup. Winnings are paid to the wallet's own token account. Without a wallet you can still play with the throwaway match wallet. Verified live on devnet with a mock Wallet Standard wallet (one signature per player per match, unstaked); a staked run with a connected wallet and real wallet extensions are not yet verified.

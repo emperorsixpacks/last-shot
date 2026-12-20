@@ -35,7 +35,17 @@ export async function sendFast(
   tx.feePayer = signers[0]!.publicKey;
   tx.recentBlockhash = (await conn.getLatestBlockhash()).blockhash;
   tx.sign(...signers);
-  const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true });
+  return sendRawAndConfirm(conn, tx.serialize(), opts);
+}
+
+/** Same as sendFast, for a transaction something else (a browser wallet) already signed. */
+export async function sendRawAndConfirm(
+  conn: Connection,
+  raw: Uint8Array | Buffer,
+  opts: { pollMs?: number; timeoutMs?: number } = {},
+): Promise<string> {
+  const { pollMs = 100, timeoutMs = 20_000 } = opts;
+  const sig = await conn.sendRawTransaction(raw, { skipPreflight: true });
   const t0 = Date.now();
   while (Date.now() - t0 < timeoutMs) {
     const st = (await conn.getSignatureStatuses([sig])).value[0];

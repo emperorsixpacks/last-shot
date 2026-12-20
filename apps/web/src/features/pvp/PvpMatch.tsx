@@ -13,6 +13,7 @@ import {
   commitMoveIx,
   DEVNET_USDC,
   findAta,
+  findSessionPda,
   formatUsdc,
   isSupportedStakeMint,
   joinStakedMatchIx,
@@ -47,7 +48,7 @@ import { TimerRing } from "@/components/ui/TimerRing";
 import { PowerPicker } from "@/components/ui/PowerPicker";
 import { KEY_TO_ZONE, POWER_LABEL, ZONE_LABEL } from "@/features/match/zones";
 import { DELEGATION_PROGRAM, explorer, fromHex, getChain, loadChoice, saveChoice, type Chain } from "./chain";
-import { useBurner } from "./useBurner";
+import { usePlayer } from "./usePlayer";
 import { WalletCard } from "./WalletCard";
 
 const OUTCOMES: Outcome[] = ["goal", "save", "miss"];
@@ -57,7 +58,9 @@ const BANNER: Record<Outcome, { text: string; icon: string }> = {
   miss: { text: "MISSED", icon: "✕" },
 };
 const WINDOW = { [PHASE.Commit]: 8, [PHASE.Reveal]: 4, [PHASE.Randomness]: 30 } as Record<number, number>;
-const JOIN_NEEDS = 5_000_000;
+// joining also hands the match to the rollup, which costs the joiner delegation rent
+const JOIN_NEEDS = 30_000_000;
+const JOIN_NEEDS_WALLET = 40_000_000; // plus the 0.01 SOL top-up for the match key
 const usdcOf = (stake: bigint) => `${formatUsdc(stake)} test USDC`;
 /** Errors that only mean "someone else got there first". */
 const BENIGN = new Set(["TooEarly", "AlreadyRequested", "WrongPhase", "AlreadyCommitted", "AlreadyRevealed"]);
@@ -85,8 +88,9 @@ const END_NOTE: Record<number, string> = {
 };
 
 export function PvpMatch({ gameKey }: { gameKey: string }) {
-  const w = useBurner();
-  const kp = w.kp;
+  const w = usePlayer();
+  const kp = w.kp; // the browser match key: signs every kick
+  const player = w.player; // who the match counts as you: your wallet, or the match key
   const chain = useMemo<Chain | null>(() => {
     try {
       return getChain();
@@ -132,7 +136,11 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
   const zoneRef = useRef<Zone | null>(null);
   zoneRef.current = zone;
 
-  const me: -1 | 0 | 1 = acct && kp ? (acct.creator.equals(kp.publicKey) ? 0 : acct.opponent.equals(kp.publicKey) ? 1 : -1) : -1;
+  const me: -1 | 0 | 1 = acct && player ? (acct.creator.equals(player) ? 0 : acct.opponent.equals(player) ? 1 : -1) : -1;
+  const session = useMemo(
+    () => (w.usesWallet && kp && game && chain ? findSessionPda(chain.cfg.programId, game, kp.publicKey)[0] : undefined),
+    [w.usesWallet, kp, game, chain],
+  );
   const youId: PlayerId = me === 1 ? "B" : "A";
   const slot = acct && acct.phase >= PHASE.Commit && acct.phase <= PHASE.Randomness ? slotFor(acct.kick) : null;
   const iShoot = slot?.shooter === youId;
@@ -264,7 +272,7 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
   // ---- automatic protocol steps, driven by the account ----
   const nowSec = Math.floor(now / 1000);
   useEffect(() => {
-    if (!acct || !kp || !chain || !game) return;
+    if (!acct || !kp || !player || !chain || !game) return;
     const { base, er, cfg } = chain;
     const pid = cfg.programId;
     const key = `${acct.phase}:${acct.kick}`;
@@ -272,7 +280,7 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
     const since = (Date.now() - phaseSince.current.at) / 1000;
     const k = acct.kick;
 
-    if (acct.phase === PHASE.Joined && layer === "base" && me === 0) {
+    if (acct.phase === PHASE.Joined && layer === "base" && me === 0 && !w.usesWallet) {
       fire("delegate", () => sendFast(base, [delegateMatchIx(pid, kp.publicKey, game)], [kp], { pollMs: 400 }));
     }
     if (me < 0) return;
@@ -281,7 +289,7 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
       const saved = loadChoice(game, k);
       if (saved) {
         fire(`reveal${k}`, () =>
-          sendFast(er, [revealMoveIx(pid, kp.publicKey, game, saved.zone, saved.power, fromHex(saved.salt))], [kp]),
+          sendFast(er, [revealMoveIx(pid, kp.publicKey, game, saved.zone, saved.power, fromHex(saved.salt), session)], [kp]),
         );
       }
     }
@@ -305,7 +313,7 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
         fire("finalize", () => sendFast(er, [finalizeMatchIx(pid, kp.publicKey, game)], [kp]));
       }
     }
-  }, [acct, layer, kp, chain, game, me, role, iShoot, nowSec, fire]);
+  }, [acct, layer, kp, player, session, w.usesWallet, chain, game, me, role, iShoot, nowSec, fire]);
 
   // reset the pick when a new kick opens
   useEffect(() => {
@@ -371,8 +379,8 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
     saveChoice(game, k, { zone: zi, power: pi, salt, role });
     setLockedKick(k);
     sfx.lock();
-    fire(`commit${k}`, () => sendFast(chain.er, [commitMoveIx(chain.cfg.programId, kp.publicKey, game, hash)], [kp]));
-  }, [acct, kp, chain, game, zone, power, picking, iShoot, role, fire]);
+    fire(`commit${k}`, () => sendFast(chain.er, [commitMoveIx(chain.cfg.programId, kp.publicKey, game, hash, session)], [kp]));
+  }, [acct, kp, session, chain, game, zone, power, picking, iShoot, role, fire]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -399,24 +407,26 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
 
   // ---- one-off buttons ----
   const join = () => {
-    if (!kp || !chain || !game) return;
+    if (!kp || !player || !chain || !game) return;
     setErr("");
+    const pid = chain.cfg.programId;
     const ix = acct && acct.stake > 0n
-      ? joinStakedMatchIx(chain.cfg.programId, kp.publicKey, game, findAta(kp.publicKey, DEVNET_USDC))
-      : joinMatchIx(chain.cfg.programId, kp.publicKey, game);
-    fire("join", () => sendFast(chain.base, [ix], [kp], { pollMs: 400 }));
+      ? joinStakedMatchIx(pid, player, game, findAta(player, DEVNET_USDC))
+      : joinMatchIx(pid, player, game);
+    // one approval: join, authorise the match key (wallet only), and hand the match to the rollup
+    fire("join", () => w.signSend([ix, ...w.sessionIxs(game), delegateMatchIx(pid, player, game)], { pollMs: 400 }));
   };
   const kickOff = () => {
     if (!kp || !chain || !game) return;
     setErr("");
-    fire("start", () => sendFast(chain.er, [startMatchIx(chain.cfg.programId, kp.publicKey, game)], [kp]));
+    fire("start", () => sendFast(chain.er, [startMatchIx(chain.cfg.programId, kp.publicKey, game, session)], [kp]));
   };
   const cancel = () => {
-    if (!kp || !chain || !game) return;
+    if (!player || !chain || !game) return;
     const ix = acct && acct.stake > 0n
-      ? cancelStakedIx(chain.cfg.programId, kp.publicKey, game, findAta(kp.publicKey, DEVNET_USDC))
-      : cancelUnstartedIx(chain.cfg.programId, kp.publicKey, game);
-    fire("cancel", () => sendFast(chain.base, [ix], [kp], { pollMs: 400 }));
+      ? cancelStakedIx(chain.cfg.programId, player, game, findAta(player, DEVNET_USDC))
+      : cancelUnstartedIx(chain.cfg.programId, player, game);
+    fire("cancel", () => w.signSend([ix], { pollMs: 400 }));
   };
 
   // ---- derived view ----
@@ -529,9 +539,9 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
                     {staked ? `Each player stakes ${usdcOf(acct!.stake)}; the winner takes ${usdcOf(acct!.stake * 2n)}, a draw returns both stakes.` : "No stake."}
                   </p>
                   {badMint && <p className="note note--err" role="alert">This match uses a token other than devnet USDC, so it is not supported here.</p>}
-                  <WalletCard w={w} need={JOIN_NEEDS} needUsdc={staked ? acct!.stake : 0n} />
+                  <WalletCard w={w} need={w.usesWallet ? JOIN_NEEDS_WALLET : JOIN_NEEDS} needUsdc={staked ? acct!.stake : 0n} />
                   <div className="actions">
-                    <Button variant="primary" onClick={join} disabled={(w.lamports ?? 0) < JOIN_NEEDS || badMint || (staked && (w.usdc ?? 0n) < acct!.stake)}>
+                    <Button variant="primary" onClick={join} disabled={(w.lamports ?? 0) < (w.usesWallet ? JOIN_NEEDS_WALLET : JOIN_NEEDS) || badMint || (staked && (w.usdc ?? 0n) < acct!.stake)}>
                       {staked ? `Join and stake ${usdcOf(acct!.stake)}` : "Join match"}
                     </Button>
                     <LinkButton href="/play" variant="ghost">Back</LinkButton>
