@@ -1,0 +1,3619 @@
+{
+ "ruleset": 1,
+ "randoms": [
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 0,
+   "missRoll": 9235,
+   "saveRoll": 9410
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 1,
+   "missRoll": 5487,
+   "saveRoll": 7621
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 2,
+   "missRoll": 2850,
+   "saveRoll": 3266
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 3,
+   "missRoll": 9840,
+   "saveRoll": 2150
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 4,
+   "missRoll": 3128,
+   "saveRoll": 1122
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 5,
+   "missRoll": 4115,
+   "saveRoll": 2183
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 6,
+   "missRoll": 2048,
+   "saveRoll": 9992
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 7,
+   "missRoll": 9711,
+   "saveRoll": 1613
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 8,
+   "missRoll": 4248,
+   "saveRoll": 2040
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 9,
+   "missRoll": 6379,
+   "saveRoll": 8598
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 10,
+   "missRoll": 4892,
+   "saveRoll": 7048
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 11,
+   "missRoll": 1426,
+   "saveRoll": 5037
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 12,
+   "missRoll": 1733,
+   "saveRoll": 8729
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 13,
+   "missRoll": 9255,
+   "saveRoll": 8738
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 14,
+   "missRoll": 8816,
+   "saveRoll": 2989
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 15,
+   "missRoll": 6046,
+   "saveRoll": 1339
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 16,
+   "missRoll": 4578,
+   "saveRoll": 5626
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 17,
+   "missRoll": 9564,
+   "saveRoll": 6417
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 18,
+   "missRoll": 4870,
+   "saveRoll": 7935
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 19,
+   "missRoll": 9515,
+   "saveRoll": 5027
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 20,
+   "missRoll": 8700,
+   "saveRoll": 6447
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 21,
+   "missRoll": 7955,
+   "saveRoll": 5362
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 22,
+   "missRoll": 8127,
+   "saveRoll": 7979
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 23,
+   "missRoll": 6427,
+   "saveRoll": 588
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 24,
+   "missRoll": 9546,
+   "saveRoll": 9778
+  },
+  {
+   "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "kick": 25,
+   "missRoll": 7232,
+   "saveRoll": 7874
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 0,
+   "missRoll": 348,
+   "saveRoll": 9202
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 1,
+   "missRoll": 3791,
+   "saveRoll": 7269
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 2,
+   "missRoll": 5864,
+   "saveRoll": 482
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 3,
+   "missRoll": 6646,
+   "saveRoll": 9218
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 4,
+   "missRoll": 5529,
+   "saveRoll": 4364
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 5,
+   "missRoll": 6720,
+   "saveRoll": 1355
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 6,
+   "missRoll": 3080,
+   "saveRoll": 6817
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 7,
+   "missRoll": 3722,
+   "saveRoll": 4420
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 8,
+   "missRoll": 8305,
+   "saveRoll": 7840
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 9,
+   "missRoll": 8815,
+   "saveRoll": 1229
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 10,
+   "missRoll": 5087,
+   "saveRoll": 6343
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 11,
+   "missRoll": 687,
+   "saveRoll": 650
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 12,
+   "missRoll": 621,
+   "saveRoll": 7054
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 13,
+   "missRoll": 3367,
+   "saveRoll": 8144
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 14,
+   "missRoll": 2519,
+   "saveRoll": 7595
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 15,
+   "missRoll": 507,
+   "saveRoll": 895
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 16,
+   "missRoll": 1824,
+   "saveRoll": 7130
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 17,
+   "missRoll": 5250,
+   "saveRoll": 1778
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 18,
+   "missRoll": 3434,
+   "saveRoll": 8087
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 19,
+   "missRoll": 1398,
+   "saveRoll": 5461
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 20,
+   "missRoll": 3189,
+   "saveRoll": 8737
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 21,
+   "missRoll": 6051,
+   "saveRoll": 7113
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 22,
+   "missRoll": 2178,
+   "saveRoll": 4106
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 23,
+   "missRoll": 7616,
+   "saveRoll": 9509
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 24,
+   "missRoll": 9270,
+   "saveRoll": 6253
+  },
+  {
+   "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+   "kick": 25,
+   "missRoll": 7635,
+   "saveRoll": 8113
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 0,
+   "missRoll": 7203,
+   "saveRoll": 3158
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 1,
+   "missRoll": 38,
+   "saveRoll": 8212
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 2,
+   "missRoll": 2899,
+   "saveRoll": 4845
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 3,
+   "missRoll": 61,
+   "saveRoll": 4712
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 4,
+   "missRoll": 8291,
+   "saveRoll": 1023
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 5,
+   "missRoll": 2333,
+   "saveRoll": 7323
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 6,
+   "missRoll": 2972,
+   "saveRoll": 1096
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 7,
+   "missRoll": 673,
+   "saveRoll": 9839
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 8,
+   "missRoll": 6179,
+   "saveRoll": 6977
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 9,
+   "missRoll": 9618,
+   "saveRoll": 3710
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 10,
+   "missRoll": 2227,
+   "saveRoll": 7476
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 11,
+   "missRoll": 6088,
+   "saveRoll": 1685
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 12,
+   "missRoll": 7648,
+   "saveRoll": 4565
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 13,
+   "missRoll": 6363,
+   "saveRoll": 4721
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 14,
+   "missRoll": 4682,
+   "saveRoll": 7293
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 15,
+   "missRoll": 34,
+   "saveRoll": 662
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 16,
+   "missRoll": 6322,
+   "saveRoll": 422
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 17,
+   "missRoll": 4035,
+   "saveRoll": 4181
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 18,
+   "missRoll": 5713,
+   "saveRoll": 9384
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 19,
+   "missRoll": 3393,
+   "saveRoll": 0
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 20,
+   "missRoll": 8144,
+   "saveRoll": 9900
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 21,
+   "missRoll": 4432,
+   "saveRoll": 3431
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 22,
+   "missRoll": 7129,
+   "saveRoll": 9892
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 23,
+   "missRoll": 9293,
+   "saveRoll": 9574
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 24,
+   "missRoll": 5081,
+   "saveRoll": 7662
+  },
+  {
+   "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "kick": 25,
+   "missRoll": 2092,
+   "saveRoll": 149
+  }
+ ],
+ "resolve": [
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 1
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 1
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 1
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 1
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 199,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8499,
+   "outcome": 1
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 200,
+   "saveRoll": 8500,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 0,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 1
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 1
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 1
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 1
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 6999,
+   "outcome": 1
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 800,
+   "saveRoll": 7000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 1,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 1
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 0,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 1
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 1,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 1
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 2,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 1
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 3,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 0,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 1,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 2,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 3,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 0,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1799,
+   "saveRoll": 0,
+   "outcome": 2
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 4999,
+   "outcome": 1
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 1800,
+   "saveRoll": 5000,
+   "outcome": 0
+  },
+  {
+   "zone": 4,
+   "power": 2,
+   "keeper": 4,
+   "missRoll": 9999,
+   "saveRoll": 9999,
+   "outcome": 0
+  }
+ ],
+ "commitments": [
+  {
+   "match": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+   "salt": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+   "kick": 0,
+   "role": 0,
+   "zone": 0,
+   "power": 0,
+   "hash": "d59d8c04c21c95e0e50c4289f167245bc8fc490f21629b4c2e445dba54b93455"
+  },
+  {
+   "match": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+   "salt": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+   "kick": 0,
+   "role": 1,
+   "zone": 4,
+   "power": 0,
+   "hash": "b33e6b1acf7f0d9495dce9d637a770a54130df0072640b5a610ff5d7fa7fac26"
+  },
+  {
+   "match": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+   "salt": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+   "kick": 7,
+   "role": 0,
+   "zone": 3,
+   "power": 2,
+   "hash": "04dc560f6446fde6f2114fe58ff605795bb389e272a691c0048c16fb2c9de9a2"
+  },
+  {
+   "match": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+   "salt": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+   "kick": 25,
+   "role": 1,
+   "zone": 2,
+   "power": 0,
+   "hash": "2f30a80a9ac88e9621ad2bfee4eff1b9075b816d66bf7bea51401e93747fd7ec"
+  }
+ ],
+ "slots": [
+  {
+   "index": 0,
+   "shooter": 0
+  },
+  {
+   "index": 1,
+   "shooter": 1
+  },
+  {
+   "index": 2,
+   "shooter": 1
+  },
+  {
+   "index": 3,
+   "shooter": 0
+  },
+  {
+   "index": 4,
+   "shooter": 0
+  },
+  {
+   "index": 5,
+   "shooter": 1
+  },
+  {
+   "index": 6,
+   "shooter": 1
+  },
+  {
+   "index": 7,
+   "shooter": 0
+  },
+  {
+   "index": 8,
+   "shooter": 0
+  },
+  {
+   "index": 9,
+   "shooter": 1
+  },
+  {
+   "index": 10,
+   "shooter": 1
+  },
+  {
+   "index": 11,
+   "shooter": 0
+  },
+  {
+   "index": 12,
+   "shooter": 0
+  },
+  {
+   "index": 13,
+   "shooter": 1
+  },
+  {
+   "index": 14,
+   "shooter": 1
+  },
+  {
+   "index": 15,
+   "shooter": 0
+  },
+  {
+   "index": 16,
+   "shooter": 0
+  },
+  {
+   "index": 17,
+   "shooter": 1
+  },
+  {
+   "index": 18,
+   "shooter": 1
+  },
+  {
+   "index": 19,
+   "shooter": 0
+  },
+  {
+   "index": 20,
+   "shooter": 0
+  },
+  {
+   "index": 21,
+   "shooter": 1
+  },
+  {
+   "index": 22,
+   "shooter": 1
+  },
+  {
+   "index": 23,
+   "shooter": 0
+  },
+  {
+   "index": 24,
+   "shooter": 0
+  },
+  {
+   "index": 25,
+   "shooter": 1
+  }
+ ]
+}

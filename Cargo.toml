@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/last-shot-rules", "programs/last-shot"]
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

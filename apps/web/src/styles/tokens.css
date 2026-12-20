@@ -1,0 +1,29 @@
+:root {
+  --bg: #07120f;
+  --surface: #10231e;
+  --surface-raised: #18362e;
+  --border: #315047;
+  --fg: #f3f8f5;
+  --muted: #b0c4bc;
+  --accent: #68f5c2;
+  --accent-ink: #07120f;
+  --warning: #ffc66d;
+  --danger: #ff8290;
+  --info: #9dccff;
+  --goal: #62e8a4;
+  --save: #ffd078;
+  --miss: #ff8290;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --tap: 44px;
+}

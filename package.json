@@ -1,0 +1,12 @@
+{
+  "name": "last-shot",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "pnpm --filter @last-shot/web dev",
+    "build": "pnpm --filter @last-shot/web build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  }
+}

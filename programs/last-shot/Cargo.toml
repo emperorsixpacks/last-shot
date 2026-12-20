@@ -1,0 +1,26 @@
+[package]
+name = "last-shot"
+version = "0.1.0"
+edition = "2021"
+description = "Last Shot: penalty shootout on MagicBlock Ephemeral Rollups (Devnet prototype)"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "last_shot"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "=1.2.2"
+anchor-spl = { version = "=1.2.2", default-features = false, features = ["token", "token_2022", "token_2022_extensions", "mint", "solana-v3"] }
+ephemeral-rollups-sdk = { version = "=0.20.1", features = ["anchor", "vrf"] }
+last-shot-rules = { path = "../../crates/last-shot-rules" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("custom-heap", "custom-panic", "anchor-debug", "solana"))', 'cfg(target_os, values("solana"))'] }

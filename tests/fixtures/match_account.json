@@ -1,0 +1,19 @@
+{
+ "hex": "ec3fa9260f38c4a2010101010101010101010101010101010101010101010101010101010101010102020202020202020202020202020202020202020202020202020202020202020700000000000000ff0a01020201000404000000000000080808080808080808080808080808080808080808080808080808080808080800000000000000000000000000000000000000000000000000000000000000000100000000000000000100ff0000010203000001ffffff0201ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00ffffffffff00404b4c0000000000090909090909090909090909090909090909090909090909090909090909090900",
+ "len": 369,
+ "creator": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+ "opponent": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+ "nonce": 7,
+ "shotsPerPlayer": 10,
+ "phase": 2,
+ "kick": 2,
+ "score": [1, 0],
+ "deadline": 1028,
+ "committed": [true, false],
+ "inactiveStreak": [0, 1],
+ "winner": 255,
+ "stake": 5000000,
+ "mint": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN",
+ "paid": false,
+ "history": [[0, 1, 2, 3, 0, 0], [1, 255, 255, 255, 2, 1]]
+}
