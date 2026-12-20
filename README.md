@@ -59,3 +59,8 @@ programs/last-shot/     Anchor program (anchor-lang 1.2.2, MagicBlock SDK 0.20.1
 tests/fixtures/         Vectors that bind TS and Rust together
 docs/                   Design, backlog, integration contract
 ```
+
+## Live deployments (devnet, test tokens only)
+
+- Vercel: https://last-shot-eight.vercel.app
+- Render: https://last-shot-k9mq.onrender.com

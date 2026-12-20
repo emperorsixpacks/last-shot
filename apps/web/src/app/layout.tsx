@@ -7,7 +7,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grot
 
 export const metadata: Metadata = {
   title: "Last Shot",
-  description: "Head-to-head penalty shootout. Devnet prototype with fictional credits only.",
+  description: "Head-to-head penalty shootout. Devnet prototype. Test tokens only.",
 };
 
 export const viewport: Viewport = { themeColor: "#07120f", width: "device-width", initialScale: 1 };
