@@ -195,3 +195,12 @@ a { color: var(--accent); }
 .history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .history li { display: flex; justify-content: space-between; gap: 12px; }
 .history a { color: inherit; text-underline-offset: 3px; }
+
+/* server wake-up preloader */
+.preloader { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(4, 12, 10, 0.92); backdrop-filter: blur(6px); }
+.preloader__box { width: min(420px, 100%); display: grid; gap: 12px; justify-items: center; text-align: center; }
+.preloader__title { margin: 0; font-size: 1.4rem; }
+.preloader__text { margin: 0; color: #9db3aa; max-width: 36ch; }
+.preloader__ball { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #cfd8d4 60%, #8fa39b); box-shadow: 0 18px 0 -10px rgba(0, 0, 0, 0.35); animation: preloader-bounce 0.8s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate; }
+@keyframes preloader-bounce { from { transform: translateY(14px) scaleY(0.92); } to { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { .preloader__ball { animation: none; } }
