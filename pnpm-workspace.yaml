@@ -8,3 +8,4 @@ allowBuilds:
   skills: false
   "@reown/appkit": false
   bigint-buffer: false
+  esbuild: false
