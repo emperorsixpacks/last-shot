@@ -269,6 +269,18 @@ export function PvpMatch({ gameKey }: { gameKey: string }) {
     };
   }, []);
 
+  // once the result is final on Solana, ask the server to index it (it re-reads the chain itself)
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!settled || reported.current || !acct || acct.phase !== PHASE.Finished) return;
+    reported.current = true;
+    void fetch("/api/matches/report", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ game: gameKey }),
+    }).catch(() => undefined);
+  }, [settled, acct, gameKey]);
+
   // ---- automatic protocol steps, driven by the account ----
   const nowSec = Math.floor(now / 1000);
   useEffect(() => {

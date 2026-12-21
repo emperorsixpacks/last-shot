@@ -9,6 +9,7 @@ import { Button, LinkButton } from "@/components/ui/Button";
 import { getChain } from "./chain";
 import { usePlayer } from "./usePlayer";
 import { WalletCard } from "./WalletCard";
+import { MyMatches } from "./MyMatches";
 
 const CREATE_NEEDS = 30_000_000; // burner: match rent + delegation rent + fees
 const CREATE_NEEDS_WALLET = 25_000_000; // match + session rent, 0.01 SOL for the match key, fees
@@ -63,6 +64,7 @@ export function Lobby() {
           before either is revealed, and the keeper&apos;s save and the striker&apos;s miss are decided by on-chain randomness.
         </p>
         <WalletCard w={w} need={need} needUsdc={stake} />
+        {w.player && <MyMatches address={w.player.toBase58()} />}
 
         <div className="formats" role="group" aria-label="Match length">
           {([5, 10] as const).map((n) => (
@@ -87,6 +89,7 @@ export function Lobby() {
             {busy ? "Creating…" : "Create match"}
           </Button>
           <LinkButton href="/practice" variant="ghost">Practice instead</LinkButton>
+          <LinkButton href="/leaderboard" variant="ghost">Leaderboard</LinkButton>
         </div>
 
         <div className="joinrow">

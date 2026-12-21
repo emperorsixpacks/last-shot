@@ -11,9 +11,10 @@ export default function Home() {
           <div className="actions">
             <Link className="ls-btn ls-btn--primary" href="/practice">Play practice</Link>
             <Link className="ls-btn" href="/play">Play a friend</Link>
+            <Link className="ls-btn ls-btn--ghost" href="/leaderboard">Leaderboard</Link>
           </div>
           <p className="note" style={{ maxWidth: "44ch" }}>
-            Two-player matches run on Solana devnet and a MagicBlock rollup, with a throwaway browser wallet. Practice plays you against a bot
+            Two-player matches run on Solana devnet and a MagicBlock rollup, with your own Solana wallet. Practice plays you against a bot
             with local randomness, so those results aren&apos;t verifiable.
           </p>
         </div>
