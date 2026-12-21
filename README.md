@@ -1,14 +1,63 @@
 # Last Shot
 
-A head-to-head penalty shootout for the browser. The rules, the match account and the result live on **Solana Devnet**. Live play runs on a **MagicBlock Ephemeral Rollup**, and saves and misses are decided by **MagicBlock VRF** randomness, so neither player nor a game server can rig a kick. Phaser draws the arena and never decides a result.
+**A head-to-head penalty shootout for the browser, settled on Solana.**
 
-**Devnet only. Test tokens only. Nothing is redeemable and there is no mainnet path.**
+Two players pick a corner and a dive in secret. The rules, the match account and the result live on **Solana Devnet**. Live play runs on a **MagicBlock Ephemeral Rollup**, and every save and miss is decided by **MagicBlock VRF** randomness, so neither player nor a game server can rig a kick. Phaser draws the arena and never decides a result.
 
-- Play: https://play-lastshot.vercel.app (backup: https://last-shot-k9mq.onrender.com)
-- Demo video: _add link here_
-- Design: [docs/LAST_SHOT_GAME_DESIGN.md](docs/LAST_SHOT_GAME_DESIGN.md)
-- Backlog: [docs/LAST_SHOT_BACKLOG.md](docs/LAST_SHOT_BACKLOG.md)
-- Integration contract and honest status: [docs/INTEGRATION.md](docs/INTEGRATION.md)
+> **Devnet only. Test tokens only. Nothing is redeemable and there is no mainnet path.**
+
+![Solana Devnet](https://img.shields.io/badge/Solana-Devnet-14F195?logo=solana&logoColor=white)
+![MagicBlock](https://img.shields.io/badge/MagicBlock-Ephemeral%20Rollups%20%2B%20VRF-2dd4bf)
+![Anchor](https://img.shields.io/badge/Anchor-1.2.2-blue)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![Phaser](https://img.shields.io/badge/Phaser-4-8b5cf6)
+
+| | |
+|---|---|
+| **Play** | https://play-lastshot.vercel.app (backup: https://last-shot-k9mq.onrender.com) |
+| **Demo video** | _add link here_ |
+| **Program** | [`6DYvVTYp5T3v3hcB7r1N4jjQUSMkT5fbCLKXZe9WywjL`](https://explorer.solana.com/address/6DYvVTYp5T3v3hcB7r1N4jjQUSMkT5fbCLKXZe9WywjL?cluster=devnet) on Solana Devnet |
+| **Docs** | [Design](docs/LAST_SHOT_GAME_DESIGN.md) · [Backlog](docs/LAST_SHOT_BACKLOG.md) · [Integration contract and honest status](docs/INTEGRATION.md) |
+
+![A kick in progress](docs/img/pick.jpg)
+
+## Contents
+
+- [Try it in two minutes](#try-it-in-two-minutes)
+- [Deployed addresses](#deployed-addresses-solana-devnet)
+- [How a match works](#how-a-match-works)
+- [Game rules](#game-rules)
+- [Architecture](#architecture)
+- [On-chain program reference](#on-chain-program-reference)
+- [Wallets and session keys](#wallets-and-session-keys)
+- [Test-USDC stakes](#test-usdc-stakes)
+- [Match history and leaderboard](#match-history-and-leaderboard)
+- [Run it locally](#run-it-locally)
+- [Tests](#tests)
+- [Deploying](#deploying)
+- [Repository layout](#repository-layout)
+- [Status and known limits](#status-and-known-limits)
+
+## Try it in two minutes
+
+You need two browsers (or two people), a Solana wallet set to **Devnet**, and a little devnet SOL in each.
+
+1. Get devnet SOL at https://faucet.solana.com (about 0.05 SOL per wallet is enough). For staked matches, get test USDC at https://faucet.circle.com.
+2. Open https://play-lastshot.vercel.app and choose **Play a friend**. The page wakes the server and checks both chains first; on the free host this can take up to about 30 seconds.
+3. **Player 1:** connect a wallet, choose a match length and stake, then **Create match**. Approve once. Copy the link.
+4. **Player 2:** paste the link in the lobby (or open it), connect a wallet, **Join match**. Approve once.
+5. **Player 1** presses **Kick off**. Each kick, pick a zone (buttons or keys 1 to 5) and **Shoot** or **Commit dive** before the timer runs out. Shooters also pick a power.
+6. When the match ends, the result is written back to Solana and the **View match account** link opens it on Solana Explorer.
+
+Want to try it alone first? **Practice** (`/practice`) plays you against a bot with local randomness, with no wallet. Practice results are not verifiable.
+
+| Home | Lobby |
+|---|---|
+| ![Home](docs/img/home.jpg) | ![Lobby with a connected wallet](docs/img/lobby.jpg) |
+| **Join a match** | **Result** |
+| ![Join page](docs/img/join.jpg) | ![Final score](docs/img/result.jpg) |
+
+(The screenshots use a test wallet standing in for Phantom or Solflare.)
 
 ## Deployed addresses (Solana Devnet)
 
@@ -22,64 +71,174 @@ A head-to-head penalty shootout for the browser. The rules, the match account an
 | MagicBlock VRF oracle queue | `5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc` |
 | Rollup endpoint (Asia devnet validator) | `https://devnet-as.magicblock.app` |
 
-Each match is its own account, a PDA of the program. Open any finished match on Solana Explorer to see the players and final score. The "View match account" link on the result screen does this.
+Each match is its own account, a PDA of the program with seeds `["match", creator, nonce]`. Open any match on Solana Explorer to see both players and the final score.
 
 ## How a match works
 
-1. **Create.** Player 1 connects a wallet and creates a match (5 or 10 kicks each, optional test-USDC stake held in escrow). One wallet approval; the same transaction authorises a short-lived match key.
-2. **Join.** Player 2 opens the link, connects a wallet and joins with one approval. Joining also delegates the match account to the MagicBlock rollup.
-3. **Commit.** Each kick, striker and keeper pick a zone in secret before a timer ends. Only a hash of the choice plus a random salt goes on chain.
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P1 as Player 1
+    participant P2 as Player 2
+    participant L1 as Solana Devnet
+    participant ER as MagicBlock rollup
+
+    P1->>L1: create_match + create_session (one wallet approval)
+    P2->>L1: join_match + create_session + delegate_match (one approval)
+    L1-->>ER: match account delegated to the rollup
+    loop every kick
+        P1->>ER: commit_move (hash of zone, power, salt)
+        P2->>ER: commit_move (hash of dive zone, salt)
+        P1->>ER: reveal_move
+        P2->>ER: reveal_move
+        ER->>ER: request_randomness, VRF oracle calls consume_randomness
+        ER->>ER: program resolves goal, save or miss
+    end
+    ER->>L1: finalize_match (result committed back)
+    L1->>L1: settle_match (pays the winner of a staked match)
+```
+
+1. **Create.** Player 1 connects a wallet and creates a match (5 or 10 kicks each, optional test-USDC stake held in escrow). The same approval authorises a short-lived match key.
+2. **Join.** Player 2 opens the link and joins with one approval. Joining also hands the match account to the MagicBlock rollup.
+3. **Commit.** Each kick, striker and keeper pick a zone in secret before the timer ends. Only a hash of the choice plus a random salt is sent, so nobody can react to the other.
 4. **Reveal.** Both reveal. The program checks each reveal against its hash.
-5. **Randomness.** MagicBlock VRF decides the save chance and the striker's miss chance. A power choice trades accuracy against how easy the shot is to save.
-6. **Repeat.** Roles swap every kick. A tie after all kicks goes to sudden death. Timeouts let one player finish the match if the other stops responding.
+5. **Randomness.** MagicBlock VRF decides whether a good guess becomes a save and whether a shot goes wide.
+6. **Repeat.** Roles swap every kick. The program ends the match as soon as the rules say it is decided.
 7. **Settle.** The result is committed back to Solana, a staked match pays the winner from escrow, and the server stores the verified result for history and the leaderboard.
 
 The match key signs every kick, so there are no wallet popups during play. The wallet signs create, join and cancel only.
 
-## Tech stack
+## Game rules
 
-- **Program:** Rust, Anchor 1.2.2, MagicBlock Ephemeral Rollups SDK 0.20.1 (delegation and VRF)
-- **Rules:** one rule set in TypeScript (`packages/game-rules`) and Rust (`crates/last-shot-rules`), tied together by shared test vectors
-- **Client:** Next.js 16, React 19, Phaser 4, TypeScript, `@solana/web3.js`
-- **Wallets:** Reown AppKit (browser extensions and WalletConnect), devnet only
-- **History and leaderboard:** Postgres (Neon), a read model rebuilt from the chain
-- **Hosting:** Vercel and Render
+- **Targets:** five zones: top left, top right, bottom left, bottom right, centre (keys 1 to 5). Keepers dive to one of the same five zones.
+- **Power:** shooters also choose a power that trades accuracy against how hard the shot is to save.
 
-## What works today
+  | Power | Saved if the keeper guesses the zone | Goes off target |
+  |---|---|---|
+  | Controlled | 85% | 2% |
+  | Driven | 70% | 8% |
+  | Blasted | 50% | 18% |
 
-| Area | State |
-|---|---|
-| Practice match vs a bot (`/practice`) | Playable, desktop and mobile, keyboard and touch. Uses local randomness, so results are not verifiable |
-| Rules (TS and Rust) | Identical, proven by shared fixtures |
-| Anchor program | State machine tested on host (23 program tests, 8 rules tests); deployed to devnet and run through full matches on a MagicBlock rollup |
-| Chain client (`packages/chain-client`) | Checked against the IDL and Rust bytes; used by the two-player UI |
-| Two-player play (`/play`) | Create and join by link with a connected wallet, hidden commit-reveal, VRF, finalize, session keys. Verified with two real browsers, one wallet approval per player per match |
-| Test-USDC stakes | Escrow program and UI; verified live on devnet (winner received the pot); refund paths (cancel, abandoned) verified live |
-| Leaderboard and match history | Live, verified against the chain before storing |
+  A keeper who guesses the wrong zone never saves the shot. These are playtest targets (ruleset v1), not validated balance; the table is versioned and changes only with a new version.
+- **Length:** Quick match is 5 kicks each, Full match is 10. Roles swap every kick.
+- **Tie:** a level score after all kicks goes to sudden death, in pairs of kicks, for up to 3 pairs. Still level after that, the match is a draw.
+- **Timers (enforced on chain):** 8 seconds to commit, 4 seconds to reveal, 30 seconds for the randomness oracle. Anyone can call `advance_timeout` after a deadline.
+- **Inactivity:** missing 2 kicks in a row forfeits the match. If both players disappear the match ends as abandoned and stakes are refunded.
+- **One rule set, two languages:** the TypeScript reference (`packages/game-rules`) and the Rust rules (`crates/last-shot-rules`) are proven identical by shared test vectors.
 
-**Not yet verified:** real wallet apps (Phantom, Solflare, WalletConnect on mobile), a staked match through a connected wallet in the browser, load with many concurrent matches, and Reown social and email logins on Solana devnet. The public devnet RPC is rate limited, so a dedicated RPC URL is recommended for heavy use.
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser
+      UI[Next.js + Phaser arena]
+      W[Wallet via Reown AppKit]
+      K[Match key in localStorage]
+    end
+    subgraph Solana Devnet
+      PRG[Last Shot program]
+      ESC[Test-USDC escrow vault]
+      DEL[MagicBlock delegation program]
+    end
+    subgraph MagicBlock
+      ER[Ephemeral Rollup validator]
+      VRF[VRF oracle]
+    end
+    subgraph Server
+      API[Next.js API routes]
+      DB[(Postgres on Neon)]
+    end
+
+    UI --> W
+    W -- create, join, cancel --> PRG
+    K -- commit, reveal, advance, finalize --> ER
+    PRG <--> DEL
+    DEL <--> ER
+    ER <--> VRF
+    PRG --- ESC
+    UI -- report finished match address --> API
+    API -- reads and verifies account --> PRG
+    API --> DB
+    UI -- history and leaderboard --> API
+```
+
+- **The program is the referee.** The browser only renders. Results, timers, scores and payouts are decided by the program.
+- **The server is a read model.** It never decides anything. It verifies a finished match from the chain before storing it, and the table can be dropped and rebuilt from the chain.
+- **The hidden match key** is a browser keypair that a wallet authorises once per match. It can only play kicks for that match and expires.
+
+## On-chain program reference
+
+| Instruction | Who calls it | What it does |
+|---|---|---|
+| `create_match` / `create_staked_match` | Player 1 wallet | Creates the match account (and the escrow vault for a staked match) |
+| `join_match` / `join_staked_match` | Player 2 wallet | Adds the opponent (and locks their stake) |
+| `cancel_unstarted` / `cancel_staked` | Player 1 wallet | Cancels a match nobody joined and refunds any stake |
+| `create_session` / `revoke_session` | Player wallet | Authorises or revokes a match key (max 6 hours on chain; the app asks for 3) |
+| `delegate_match` | Player wallet | Hands the match account to the MagicBlock rollup |
+| `start_match` | Player or match key | Starts the shootout once both players are in |
+| `commit_move` | Player or match key | Locks a hashed choice for the current kick |
+| `reveal_move` | Player or match key | Reveals the choice; checked against the hash |
+| `request_randomness` / `consume_randomness` | Anyone (pays the oracle fee) / VRF oracle | Requests and receives the VRF result for the kick |
+| `advance_timeout` | Anyone | Moves the match forward after a missed deadline |
+| `finalize_match` | Anyone, once the match is over | Commits the result back to Solana and returns the account to the base layer |
+| `settle_match` | Anyone | Pays out a finished staked match (winner takes the pot; a draw or a cancelled match refunds both) |
+
+Match phases: waiting, joined, commit, reveal, randomness, then finished (or cancelled). The state machine and its errors are in `programs/last-shot/src`.
+
+## Wallets and session keys
+
+The lobby uses [Reown AppKit](https://reown.com/appkit) (browser extensions via Wallet Standard, plus WalletConnect for mobile wallets), devnet only. A connected wallet is the player: it signs creating or joining a match (including the stake) and nothing else. That same approval authorises the browser's match key as a session key, so kicks play with no popups, and the join also hands the match to the rollup. Winnings are paid to the wallet's own token account. The app never asks for a seed phrase and refuses non-devnet hosts.
+
+Set `NEXT_PUBLIC_REOWN_PROJECT_ID` (free at https://dashboard.reown.com, and add your site's domain there). The built-in fallback ID only works on localhost.
+
+## Test-USDC stakes
+
+A match can carry an optional stake of 1, 5 or 10 devnet test USDC each (the program allows up to 100). Both stakes are held in an escrow vault owned by the program. The winner takes the pot, a draw refunds both, and cancel and abandoned paths refund too. The stake token is Circle's devnet USDC (`4zMMC9…ncDU`), which has no value and cannot be cashed out.
+
+## Match history and leaderboard
+
+Optional Postgres (Neon works well; set `DATABASE_URL`). It is a read model only: when a match finishes and is back on the base layer, the client calls `POST /api/matches/report` with just the match address, and the server reads and verifies the account from Solana before storing it. Nothing the client sends is trusted, and the table can be dropped and rebuilt. Tables are created on first use (`apps/web/db/schema.sql`). It serves `/leaderboard`, `GET /api/leaderboard` and `GET /api/players/<address>`. Without `DATABASE_URL` these return 503 and the game works as before.
+
+![Leaderboard](docs/img/leaderboard.jpg)
+
+To rebuild or backfill the table from the chain (prints SQL; safe to repeat):
+
+```bash
+pnpm --filter @last-shot/web exec tsx scripts/backfill.ts | psql "$DATABASE_URL"
+```
 
 ## Run it locally
 
-You need Node 24, pnpm and, for the program, Rust and the Solana CLI toolchain.
+You need Node 24 and pnpm. The Rust toolchain and Solana CLI are only needed to build or deploy the program.
 
 ```bash
-cp .env.example apps/web/.env.local   # then fill in NEXT_PUBLIC_REOWN_PROJECT_ID (and DATABASE_URL, optional)
+git clone https://github.com/emperorsixpacks/last-shot.git
+cd last-shot
+cp .env.example apps/web/.env.local     # fill in NEXT_PUBLIC_REOWN_PROJECT_ID; DATABASE_URL is optional
 pnpm install
-pnpm dev                 # http://localhost:3000, try /practice
+pnpm dev                                # http://localhost:3000 (try /practice, no wallet needed)
 ```
 
-You need a few devnet SOL per wallet to play two-player (the faucet is closed to scripts; use https://faucet.solana.com). For staked matches, get test USDC at https://faucet.circle.com.
+Environment variables (see `.env.example`):
 
-## Commands
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SOLANA_CLUSTER` | Must be `devnet`. The app refuses mainnet hosts |
+| `NEXT_PUBLIC_SOLANA_RPC_URL` | Devnet RPC. The public one is rate limited; use a dedicated URL for heavy use |
+| `NEXT_PUBLIC_ER_RPC_URL` | MagicBlock devnet rollup validator (`devnet-as`, `devnet-eu` or `devnet-us`). It must match the validator the match was delegated to |
+| `NEXT_PUBLIC_PROGRAM_ID` | The deployed program id |
+| `NEXT_PUBLIC_REOWN_PROJECT_ID` | Reown AppKit project id |
+| `DATABASE_URL` | Optional Postgres for history and leaderboard |
+
+## Tests
 
 ```bash
-pnpm test                # TypeScript tests
+pnpm test                # TypeScript: rules (16) and chain client (14, plus 8 live-devnet tests skipped by default)
 pnpm typecheck && pnpm build
-cargo test --workspace   # Rust rules + program state machine
+cargo test --workspace   # Rust: rules (8) and program state machine (23)
 ```
 
-Regenerating cross-language fixtures after changing a rule (TypeScript is the reference):
+Regenerate cross-language fixtures after changing a rule (TypeScript is the reference):
 
 ```bash
 UPDATE_FIXTURES=1 pnpm --filter @last-shot/game-rules test
@@ -87,10 +246,17 @@ UPDATE_FIXTURES=1 cargo test -p last-shot --lib account_layout
 cargo test --workspace     # Rust must now agree with the new vectors
 ```
 
-Build the deployable program (needs the Solana CLI toolchain, `agave-install`):
+The live checks were also run with two real browsers playing full matches against devnet (see [docs/INTEGRATION.md](docs/INTEGRATION.md)).
+
+## Deploying
+
+Build and upgrade the program (needs the Solana CLI toolchain):
 
 ```bash
 cargo build-sbf --manifest-path programs/last-shot/Cargo.toml   # -> target/deploy/last_shot.so
+solana -u devnet program deploy target/deploy/last_shot.so \
+  --program-id target/deploy/last_shot-keypair.json \
+  --keypair <upgrade-authority-keypair> --upgrade-authority <upgrade-authority-keypair>
 ```
 
 Regenerate the IDL (needs no Anchor CLI):
@@ -99,7 +265,9 @@ Regenerate the IDL (needs no Anchor CLI):
 cargo test -p last-shot --features idl-build --lib -- --nocapture __anchor_private_print_idl_program
 ```
 
-## Layout
+The web app deploys on Vercel (project root `apps/web`) and Render. The `allowBuilds` list in `pnpm-workspace.yaml` declares which dependencies may run install scripts, which pnpm requires in CI.
+
+## Repository layout
 
 ```
 apps/web/               Next.js shell + Phaser arena (renderer only, never decides results)
@@ -108,26 +276,18 @@ packages/chain-client/  PDAs, instruction builders, account decoder, devnet guar
 crates/last-shot-rules/ Rust rules, checked against the shared fixtures
 programs/last-shot/     Anchor program (anchor-lang 1.2.2, MagicBlock SDK 0.20.1)
 tests/fixtures/         Vectors that bind TS and Rust together
-docs/                   Design, backlog, integration contract
+docs/                   Design, backlog, integration contract, screenshots
 ```
 
-## Live deployments (devnet, test tokens only)
+## Status and known limits
 
-- Vercel: https://play-lastshot.vercel.app
-- Render: https://last-shot-k9mq.onrender.com
+| Area | State |
+|---|---|
+| Practice match vs a bot | Playable on desktop and mobile. Uses local randomness, so results are not verifiable |
+| Rules (TS and Rust) | Identical, proven by shared fixtures |
+| Anchor program | State machine tested on host; deployed to devnet; run through full matches on a MagicBlock rollup |
+| Two-player play | Create and join by link with a connected wallet, hidden commit-reveal, VRF, finalize, session keys. Verified with two real browsers, one wallet approval per player per match |
+| Test-USDC stakes | Escrow verified live on devnet (winner received the pot); refund paths (cancel, abandoned) verified live |
+| Leaderboard and history | Live, verified against the chain before storing |
 
-## Connecting your own wallet
-
-The two-player lobby uses [Reown AppKit](https://reown.com/appkit) (browser extensions via Wallet Standard, plus WalletConnect for mobile wallets), devnet only. A connected wallet is the player: it signs creating or joining a match (including the test-USDC stake) and nothing else. The same approval authorises the browser's match key as a session key, so kicks play with no popups, and the join also hands the match to the rollup. Winnings are paid to the wallet's own token account.
-
-Set `NEXT_PUBLIC_REOWN_PROJECT_ID` (free at https://dashboard.reown.com, and add your site's domain there). The built-in fallback ID only works on localhost. Verified live on devnet with a mock Wallet Standard wallet through the Reown modal (unstaked); real wallet apps and staked wallet matches are not yet verified.
-
-## Database (match history and leaderboard)
-
-Optional Postgres (Neon works well; set `DATABASE_URL`). It is a read model only: when a match finishes and is back on the base layer, the client calls `POST /api/matches/report` with just the match address, and the server reads and verifies the account from Solana before storing it. Nothing the client sends is trusted, and the table can be dropped and rebuilt. Tables are created on first use (`apps/web/db/schema.sql`). Serves `/leaderboard`, `GET /api/leaderboard` and `GET /api/players/<address>`. Without `DATABASE_URL` these return 503 and the game works as before.
-
-To rebuild or backfill the table from the chain (prints SQL; safe to repeat):
-
-```bash
-pnpm --filter @last-shot/web exec tsx scripts/backfill.ts | psql "$DATABASE_URL"
-```
+**Not yet verified:** real wallet apps (Phantom, Solflare, WalletConnect on mobile), a staked match through a connected wallet in the browser, many concurrent matches, and Reown social and email logins on Solana devnet. The balance table is a playtest target. The free Render host sleeps when idle, so the first load can take about 30 seconds (the lobby shows a loading screen while it wakes). The program is upgradeable and the upgrade authority is a throwaway devnet key, which is fine for devnet and would not be for anything with value.
