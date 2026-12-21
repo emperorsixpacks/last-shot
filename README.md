@@ -62,7 +62,7 @@ docs/                   Design, backlog, integration contract
 
 ## Live deployments (devnet, test tokens only)
 
-- Vercel: https://last-shot-eight.vercel.app
+- Vercel: https://play-lastshot.vercel.app
 - Render: https://last-shot-k9mq.onrender.com
 
 ## Connecting your own wallet

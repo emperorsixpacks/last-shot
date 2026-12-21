@@ -22,8 +22,8 @@ createAppKit({
   metadata: {
     name: "Last Shot",
     description: "Penalty shootout on Solana devnet. Test tokens only.",
-    url: typeof window === "undefined" ? "https://last-shot-eight.vercel.app" : window.location.origin,
-    icons: ["https://last-shot-eight.vercel.app/icon.svg"],
+    url: typeof window === "undefined" ? "https://play-lastshot.vercel.app" : window.location.origin,
+    icons: ["https://play-lastshot.vercel.app/icon.svg"],
   },
   features: { analytics: false, email: false, socials: false },
 });
