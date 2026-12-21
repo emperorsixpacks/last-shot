@@ -25,6 +25,7 @@ Two players pick a corner and a dive in secret. The rules, the match account and
 
 - [Try it in two minutes](#try-it-in-two-minutes)
 - [Deployed addresses](#deployed-addresses-solana-devnet)
+- [Verify it on chain](#verify-it-on-chain)
 - [How a match works](#how-a-match-works)
 - [Game rules](#game-rules)
 - [Architecture](#architecture)
@@ -72,6 +73,42 @@ Want to try it alone first? **Practice** (`/practice`) plays you against a bot w
 | Rollup endpoint (Asia devnet validator) | `https://devnet-as.magicblock.app` |
 
 Each match is its own account, a PDA of the program with seeds `["match", creator, nonce]`. Open any match on Solana Explorer to see both players and the final score.
+
+## Verify it on chain
+
+These are real devnet transactions from one finished match (a 5–4 Quick match played by two browsers; the match account is `3ytScvh9vjgWFU5vPvJFDk48Rt7HNXEombNc6s5QtCsx`). Open any of them on Solana Explorer.
+
+**Solana Devnet (base layer)**
+
+| Step | Link |
+|---|---|
+| The match account (owned by the program, final score stored in it) | [`3ytScv…QCsx`](https://explorer.solana.com/address/3ytScvh9vjgWFU5vPvJFDk48Rt7HNXEombNc6s5QtCsx?cluster=devnet) |
+| Create match + authorise the match key (one wallet signature) | [`3x2QCa…2EV5`](https://explorer.solana.com/tx/3x2QCag7xFomLqD7MW7dnWnLEdoWqQkoWXTP8ubGJe7kZCmyaHw6eQshM8eNSsZ6ZZEiVwfThpRirXA4DFX82EV5?cluster=devnet) |
+| Join + authorise the match key + delegate to the rollup (one wallet signature) | [`3Ebf1e…bYF6`](https://explorer.solana.com/tx/3Ebf1eNvjxkqmpyEBgN8xx1ZVYZD88ybWstszv2aZv8t6SL5iJMTq5BZCCPu4R5QzhVY5SoQXpjDtw7EjTBxbYF6?cluster=devnet) |
+| Result committed back to Solana (undelegation) | [`3kVZC8…SmSSpT`](https://explorer.solana.com/tx/3kVZC8RDwhyeSHHAoMdaF8pSP43MQFnDB8yW1v8ZkpYr6eQTZBAaYLS6cPzwigJwTctF6b3v4qHrtEvK4gCmSSpT?cluster=devnet) |
+
+**MagicBlock rollup (the 74 kick transactions of that match)**
+
+Rollup transactions are not on the public devnet ledger, so these open with Explorer pointed at the rollup RPC (`https://devnet-as.magicblock.app`). If a page does not load, query the same signature with `getTransaction` against that endpoint.
+
+| Step | Link |
+|---|---|
+| Start match | [`3wzvQt…xCEVD`](https://explorer.solana.com/tx/3wzvQtMA6phrtTf4UuZPu8EgLBv77tBbua95sueWyBMGCVzvmAYMRSVneMhiwYvFKCtndmtnAaMQwXJx6FzxCEVD?cluster=custom&customUrl=https%3A%2F%2Fdevnet-as.magicblock.app) |
+| Commit move (hash only) | [`ge3nPz…yGS`](https://explorer.solana.com/tx/ge3nPzwoizWxVyLG38XrepkC7PLtvAtdGwkHnSoEDrdKX5v37iJ1CHv1oe1eh8XTQZ4mzeF5DxazoDqiNQYyGS?cluster=custom&customUrl=https%3A%2F%2Fdevnet-as.magicblock.app) |
+| Reveal move (checked against the hash) | [`5HJszd…XnN`](https://explorer.solana.com/tx/5HJszdZyGbDaXRKEVFEK9CPBJ6oExwkYnG2Qxcnh25dk2aZkmupeYf1zXnyr6rWoy4QUv759Eap9CKcjfJX5vXnN?cluster=custom&customUrl=https%3A%2F%2Fdevnet-as.magicblock.app) |
+| Request VRF randomness | [`2Rpp5a…Fc28`](https://explorer.solana.com/tx/2Rpp5ayKFFu5LJMCbfSpE3Sf7PZ5UiAQsGJM16c3YLxxoF9PgA2G63SyUMEB5b7vh2ijKUkt6oDJGq9MB3NrFc28?cluster=custom&customUrl=https%3A%2F%2Fdevnet-as.magicblock.app) |
+| VRF oracle callback delivers the randomness | [`2WczQg…i7SQ`](https://explorer.solana.com/tx/2WczQgsTAiDUYATK8PomY2EihiD2NtTGhLHeB5cLRzw2rz2FKiFZhh1vgoFW6G5D9XnJw1m2mJeurztUyGB1i7SQ?cluster=custom&customUrl=https%3A%2F%2Fdevnet-as.magicblock.app) |
+| Finalize match | [`4G2kTP…L36qbD`](https://explorer.solana.com/tx/4G2kTPw8osas3etR7NZ4N3s3fvYCRPQeSzKjvfssX345EB1pAaTCSbiMYi2DgkJaCuNMxKpfJGBeY7KXvEL36qbD?cluster=custom&customUrl=https%3A%2F%2Fdevnet-as.magicblock.app) |
+
+**Test-USDC escrow payouts (devnet)**
+
+| What happened | Link |
+|---|---|
+| Staked match paid out: the vault sent the 2 USDC pot to the winner | [`jSCp6z…NaAhw`](https://explorer.solana.com/tx/jSCp6zyVjwfmFb3bktWw1LAL4CFu696N6yAwTqpS7Z2eazKSuNzaAVQJVWFuhoZx5XnTLsVMxqv5tQXAj1NaAhw?cluster=devnet) |
+| Staked match refunded: both players got their 1 USDC back | [`5fDGiL…nVwHC`](https://explorer.solana.com/tx/5fDGiL7uBFHQNCNkLpF31ibw65oSqMD8stWTCWf7Qj5vgjyr5JbntsyDGoQiF4kxLoBfDRbCsPEjwQDqaqMHnwVC?cluster=devnet) |
+| Every escrow transaction, as one list | [Escrow authority `4Xe1ta…hhS`](https://explorer.solana.com/address/4Xe1tat6VDrUWr62ikPA7ZHxJv9Wp4PzYhicKGnQ4hhS?cluster=devnet) |
+
+All program activity: [https://explorer.solana.com/address/6DYvVTYp5T3v3hcB7r1N4jjQUSMkT5fbCLKXZe9WywjL?cluster=devnet](https://explorer.solana.com/address/6DYvVTYp5T3v3hcB7r1N4jjQUSMkT5fbCLKXZe9WywjL?cluster=devnet)
 
 ## How a match works
 
