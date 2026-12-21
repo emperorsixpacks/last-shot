@@ -74,3 +74,9 @@ Set `NEXT_PUBLIC_REOWN_PROJECT_ID` (free at https://dashboard.reown.com, and add
 ## Database (match history and leaderboard)
 
 Optional Postgres (Neon works well; set `DATABASE_URL`). It is a read model only: when a match finishes and is back on the base layer, the client calls `POST /api/matches/report` with just the match address, and the server reads and verifies the account from Solana before storing it. Nothing the client sends is trusted, and the table can be dropped and rebuilt. Tables are created on first use (`apps/web/db/schema.sql`). Serves `/leaderboard`, `GET /api/leaderboard` and `GET /api/players/<address>`. Without `DATABASE_URL` these return 503 and the game works as before.
+
+To rebuild or backfill the table from the chain (prints SQL; safe to repeat):
+
+```bash
+pnpm --filter @last-shot/web exec tsx scripts/backfill.ts | psql "$DATABASE_URL"
+```
